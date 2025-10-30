@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>I Got To Go - Interactive Lesson</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+<body class="bg-gray-900 text-white min-h-screen p-6">
+  <div class="max-w-5xl mx-auto space-y-6">
+    <header class="flex items-center justify-between">
+      <div>
+        <h1 class="text-4xl font-extrabold text-yellow-400">Expression of the Day #1</h1>
+        <h2 class="text-5xl font-bold mt-2 text-white drop-shadow-lg">I got to go 🏃‍♂️</h2>
+        <p class="text-gray-400 mt-1">Expressing the need to leave — natural, casual, and useful for daily speech</p>
+      </div>
+      <button id="themeToggle" class="ml-4 px-3 py-1 rounded-md bg-gray-700">Dark</button>
+    </header>
+
+    <main class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <!-- Portuguese Equivalents -->
+      <section class="p-5 rounded-2xl bg-gradient-to-br from-gray-800 to-gray-700 shadow-lg">
+        <h3 class="text-xl font-semibold mb-2 text-amber-400">Portuguese Equivalents 🇧🇷</h3>
+        <ol class="list-decimal list-inside space-y-2 text-gray-200">
+          <li><strong>Tenho que ir</strong> — casual/friendly</li>
+          <li><strong>Preciso ir</strong> — formal/professional</li>
+          <li><strong>É hora de ir</strong> — literal/time to go</li>
+        </ol>
+      </section>
+
+      <!-- Why use this expression -->
+      <section class="p-5 rounded-2xl bg-gradient-to-br from-gray-800 to-gray-700 shadow-lg">
+        <h3 class="text-xl font-semibold mb-2 text-amber-400">Why use this expression 💡</h3>
+        <ul class="space-y-2 text-gray-200">
+          <li>• Short and natural for spoken English.</li>
+          <li>• Works across contexts — friends, work, emergencies.</li>
+          <li>• Polite if paired with a reason: “I got to go, I have a meeting.”</li>
+        </ul>
+      </section>
+    </main>
+
+    <!-- Situation Walkthrough -->
+    <section class="p-5 rounded-2xl bg-gradient-to-br from-gray-800 to-gray-700 shadow-lg">
+      <h3 class="text-2xl font-semibold mb-4 text-yellow-300">Situation Walkthrough (PT → EN) 📝</h3>
+      <div id="situations" class="space-y-6">
+        <div class="situation p-4 bg-gray-800 rounded-xl">
+          <p class="text-gray-200 mb-2">1️⃣ Você está tomando um café com um amigo e percebe que está atrasado. O que você diz?</p>
+          <button data-answer="I got to go, see you later!" class="revealBtn bg-yellow-400 text-black px-3 py-1 rounded mr-2">Reveal EN</button>
+          <button data-text="I got to go, see you later!" class="playBtn bg-gray-700 px-3 py-1 rounded">🔊 Play</button>
+          <p class="hidden mt-2 text-green-400 revealText"></p>
+        </div>
+        <div class="situation p-4 bg-gray-800 rounded-xl">
+          <p class="text-gray-200 mb-2">2️⃣ Você está em uma reunião e precisa sair. O que você diz?</p>
+          <button data-answer="I got to go, I have another meeting." class="revealBtn bg-yellow-400 text-black px-3 py-1 rounded mr-2">Reveal EN</button>
+          <button data-text="I got to go, I have another meeting." class="playBtn bg-gray-700 px-3 py-1 rounded">🔊 Play</button>
+          <p class="hidden mt-2 text-green-400 revealText"></p>
+        </div>
+        <div class="situation p-4 bg-gray-800 rounded-xl">
+          <p class="text-gray-200 mb-2">3️⃣ Você está ao telefone e precisa sair imediatamente. O que você diz?</p>
+          <button data-answer="I got to go, something urgent came up!" class="revealBtn bg-yellow-400 text-black px-3 py-1 rounded mr-2">Reveal EN</button>
+          <button data-text="I got to go, something urgent came up!" class="playBtn bg-gray-700 px-3 py-1 rounded">🔊 Play</button>
+          <p class="hidden mt-2 text-green-400 revealText"></p>
+        </div>
+        <div class="situation p-4 bg-gray-800 rounded-xl">
+          <p class="text-gray-200 mb-2">4️⃣ Você está em uma festa e vai embora. O que você diz?</p>
+          <button data-answer="I got to go, thanks for the invite!" class="revealBtn bg-yellow-400 text-black px-3 py-1 rounded mr-2">Reveal EN</button>
+          <button data-text="I got to go, thanks for the invite!" class="playBtn bg-gray-700 px-3 py-1 rounded">🔊 Play</button>
+          <p class="hidden mt-2 text-green-400 revealText"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Translate Exercises -->
+    <section class="p-5 rounded-2xl bg-gradient-to-br from-gray-800 to-gray-700 shadow-lg">
+      <h3 class="text-2xl font-semibold mb-4 text-yellow-300">🧠 Translate & Practice</h3>
+      <div class="space-y-6">
+        <div>
+          <p class="mb-2">🇧🇷 Tenho que ir agora!</p>
+          <input id="translate1" class="w-full p-2 text-black rounded-md" placeholder="Type in English..." />
+          <button id="checkTranslate1" class="mt-2 bg-green-500 text-black px-3 py-1 rounded">Check Answer</button>
+          <p id="feedback1" class="mt-2"></p>
+        </div>
+        <div>
+          <p class="mb-2">🇧🇷 Preciso ir trabalhar.</p>
+          <input id="translate2" class="w-full p-2 text-black rounded-md" placeholder="Type in English..." />
+          <button id="checkTranslate2" class="mt-2 bg-green-500 text-black px-3 py-1 rounded">Check Answer</button>
+          <p id="feedback2" class="mt-2"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Situational Exercise -->
+    <section class="p-5 rounded-2xl bg-gradient-to-br from-gray-800 to-gray-700 shadow-lg">
+      <h3 class="text-2xl font-semibold mb-4 text-yellow-300">🎭 Situation Practice</h3>
+      <p class="mb-2">🇧🇷 Você está em uma reunião e recebe uma ligação urgente. O que você diria em inglês?</p>
+      <input id="situationInput" class="w-full p-2 text-black rounded-md" placeholder="Type what you'd say..." />
+      <button id="checkSituation" class="mt-2 bg-green-500 text-black px-3 py-1 rounded">Check Answer</button>
+      <p id="situationFeedback" class="mt-2"></p>
+    </section>
+  </div>
+
+  <script>
+    // Theme toggle
+    const themeToggle = document.getElementById('themeToggle');
+    themeToggle.addEventListener('click', () => {
+      document.body.classList.toggle('bg-white');
+      document.body.classList.toggle('text-black');
+      themeToggle.textContent = themeToggle.textContent === 'Dark' ? 'Light' : 'Dark';
+    });
+
+    // Reveal buttons + audio
+    document.querySelectorAll('.revealBtn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const text = btn.dataset.answer;
+        const output = btn.parentElement.querySelector('.revealText');
+        output.textContent = text;
+        output.classList.remove('hidden');
+        gsap.fromTo(output, { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.6 });
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'en-US';
+        speechSynthesis.speak(utter);
+      });
+    });
+
+    // Audio only buttons
+    document.querySelectorAll('.playBtn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const text = btn.dataset.text;
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'en-US';
+        speechSynthesis.speak(utter);
+      });
+    });
+
+    // Check answers - translate exercises
+    const checkAnswer = (inputId, feedbackId, correctAnswers) => {
+      const val = document.getElementById(inputId).value.trim().toLowerCase();
+      const fb = document.getElementById(feedbackId);
+      if (correctAnswers.some(ans => val.includes(ans))) {
+        fb.textContent = '✅ Correct!';
+        fb.className = 'mt-2 text-green-400';
+      } else {
+        fb.textContent = '❌ Try again!';
+        fb.className = 'mt-2 text-red-400';
+      }
+    };
+
+    document.getElementById('checkTranslate1').addEventListener('click', () => {
+      checkAnswer('translate1', 'feedback1', ['i got to go', 'i gotta go']);
+    });
+
+    document.getElementById('checkTranslate2').addEventListener('click', () => {
+      checkAnswer('translate2', 'feedback2', ['i need to go to work', 'i have to go to work']);
+    });
+
+    document.getElementById('checkSituation').addEventListener('click', () => {
+      const val = document.getElementById('situationInput').value.trim().toLowerCase();
+      const fb = document.getElementById('situationFeedback');
+      if (val.includes('i got to go') || val.includes('i gotta go')) {
+        fb.textContent = '✅ Perfect! That’s a natural response!';
+        fb.className = 'mt-2 text-green-400';
+        const utter = new SpeechSynthesisUtterance('I got to go');
+        utter.lang = 'en-US';
+        speechSynthesis.speak(utter);
+      } else {
+        fb.textContent = '❌ Not quite. Hint: use “I got to go.”';
+        fb.className = 'mt-2 text-red-400';
+      }
+    });
+  </script>
+</body>
+</html>
